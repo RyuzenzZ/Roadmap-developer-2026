@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Developer Era AI 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #0f0f1a;
+    --card: #13131f;
+    --border: #1e1e30;
+    --accent: #00ffa3;
+    --accent2: #7b5ea7;
+    --accent3: #ff6b35;
+    --accent4: #00b4d8;
+    --text: #e8e8f0;
+    --text-dim: #6b6b8a;
+    --text-muted: #3a3a55;
+    --glow: rgba(0, 255, 163, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(0,255,163,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* Grid bg */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,163,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,163,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,255,163,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(0,255,163,0.3);
+    background: rgba(0,255,163,0.05);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 1.5s ease infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    animation: fadeInUp 0.9s ease 0.2s both;
+  }
+
+  .hero-title .line1 { display: block; color: var(--text); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .line3 { display: block; color: var(--text-dim); font-style: italic; }
+
+  .hero-sub {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    max-width: 520px;
+    line-height: 1.6;
+    animation: fadeInUp 0.9s ease 0.4s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.9s ease 0.6s both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(0,255,163,0.4); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--accent));
+    animation: grow-line 2s ease-in-out infinite;
+  }
+
+  @keyframes grow-line {
+    0%, 100% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── MINDSET CARDS ─── */
+  .mindset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+  }
+
+  .mindset-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .mindset-card:hover { background: #16162a; }
+  .mindset-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--card-accent, var(--accent));
+    transition: height 0.4s ease;
+  }
+  .mindset-card:hover::before { height: 100%; }
+
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.5rem;
+    color: var(--text-muted);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .card-body {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 3px 10px;
+    border: 1px solid;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── ROADMAP TIMELINE ─── */
+  .roadmap-wrap {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .roadmap-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent4), transparent);
+  }
+
+  .roadmap-phase {
+    position: relative;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+  .roadmap-phase.visible { opacity: 1; transform: translateX(0); }
+
+  .phase-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 0.3rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--phase-color, var(--accent));
+    background: var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--phase-color, var(--accent));
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .phase-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--phase-color, var(--accent));
+    color: var(--phase-color, var(--accent));
+    font-weight: 600;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  .phase-duration {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .phase-body {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--phase-color, var(--accent));
+    padding: 1.5rem;
+  }
+
+  .phase-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .phase-items li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .phase-items li::before {
+    content: '▸';
+    color: var(--phase-color, var(--accent));
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* ─── TECH STACK ─── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .stack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .stack-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--stack-color, var(--accent));
+  }
+
+  .stack-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--stack-color, var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .stack-card:hover::after { transform: scaleX(1); }
+
+  .stack-logo {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .stack-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+    color: var(--stack-color, var(--text));
+  }
+
+  .stack-role {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .stack-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .stack-features li {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    display: flex;
+    gap: 0.5rem;
+  }
+  .stack-features li span { color: var(--stack-color, var(--accent)); }
+
+  /* ─── PROMPT TECHNIQUES ─── */
+  .technique-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .technique-item {
+    background: var(--card);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .technique-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .technique-header:hover { background: #16162a; }
+
+  .technique-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    width: 30px;
+    flex-shrink: 0;
+  }
+
+  .technique-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    flex: 1;
+  }
+
+  .technique-badge {
+    padding: 3px 10px;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .technique-chevron {
+    color: var(--text-dim);
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .technique-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .technique-body.open { max-height: 600px; }
+
+  .technique-content {
+    padding: 0 2rem 2rem 4rem;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    line-height: 1.9;
+  }
+
+  .code-block {
+    background: #0d0d18;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  /* ─── V-SHAPED ─── */
+  .vshaped-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media(max-width: 768px) {
+    .vshaped-wrap { grid-template-columns: 1fr; }
+  }
+
+  .vshaped-diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .v-shape {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 1.5rem 0;
+  }
+
+  .v-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .v-block {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    transition: all 0.3s;
+  }
+
+  .vshaped-combos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .combo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: default;
+  }
+  .combo-card:hover { border-color: var(--accent); transform: translateX(8px); }
+
+  .combo-icon { font-size: 1.5rem; }
+
+  .combo-info { flex: 1; }
+
+  .combo-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .combo-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .combo-power {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* ─── HUMAN SKILLS ─── */
+  .human-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media(max-width: 700px) {
+    .human-grid { grid-template-columns: 1fr; }
+  }
+
+  .human-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  .human-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--h-color, var(--accent));
+    opacity: 0.06;
+    transition: all 0.5s;
+  }
+  .human-card:hover::before {
+    top: -20%;
+    opacity: 0.12;
+    width: 160px;
+    height: 160px;
+  }
+
+  .human-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .human-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: var(--h-color, var(--accent));
+  }
+
+  .human-body {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  /* ─── ANTI-PATTERNS ─── */
+  .anti-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media(max-width: 700px) { .anti-wrap { grid-template-columns: 1fr; } }
+
+  .anti-panel {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .anti-header {
+    padding: 1rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .anti-bad { background: rgba(255,80,80,0.08); color: #ff5050; }
+  .anti-good { background: rgba(0,255,163,0.06); color: var(--accent); }
+
+  .anti-body {
+    background: var(--card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .anti-item {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .anti-item .mark { flex-shrink: 0; font-weight: 700; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  footer .footer-accent { color: var(--accent); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    margin: 0 2rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(30,30,48,0.8);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  @media(max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* pilot callout */
+  .callout {
+    background: linear-gradient(135deg, rgba(0,255,163,0.05) 0%, rgba(0,180,216,0.05) 100%);
+    border: 1px solid rgba(0,255,163,0.2);
+    padding: 2rem 2.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 1rem;
+    font-family: 'Instrument Serif', serif;
+    font-size: 8rem;
+    color: rgba(0,255,163,0.08);
+    line-height: 1;
+  }
+  .callout-text {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+  }
+  .callout-source {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo">DEV × AI 2026</div>
+  <ul class="nav-links">
+    <li><a href="#mindset">Mindset</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+    <li><a href="#prompting">Prompting</a></li>
+    <li><a href="#human">Human Skills</a></li>
+  </ul>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="badge"><span class="badge-dot"></span> Panduan Developer Era AI</div>
+    <h1 class="hero-title">
+      <span class="line1">Roadmap</span>
+      <span class="line2">Developer</span>
+      <span class="line3">Era AI 2026</span>
+    </h1>
+    <p class="hero-sub">Dari nol menjadi pilot yang mengendalikan AI — bukan sekadar penumpang yang ikut arus teknologi.</p>
+    <div class="hero-cta">
+      <a href="#mindset" class="btn-primary">Mulai Belajar</a>
+      <a href="#roadmap" class="btn-ghost">Lihat Roadmap</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MINDSET SECTION -->
+  <section class="section fade-in" id="mindset">
+    <div class="section-label">01 — Fondasi Berpikir</div>
+    <h2 class="section-title">Mindset yang Wajib<br>Dimiliki Developer 2026</h2>
+    <p class="section-desc">Sebelum belajar teknologi apapun, bangun mindset yang benar. Ini yang membedakan developer biasa dengan developer luar biasa di era AI.</p>
+
+    <div class="callout">
+      <div class="callout-text">Programmer tidak akan mati — tapi yang hanya copy-paste kode dari AI tanpa paham fundamentalnya, itu yang akan tertinggal.</div>
+      <div class="callout-source">— Prinsip Developer AI 2026</div>
+    </div>
+
+    <div class="mindset-grid">
+      <div class="mindset-card" style="--card-accent: #00ffa3;">
+        <div class="card-num">01</div>
+        <div class="card-title">🛩️ Jadilah Pilot, Bukan Penumpang</div>
+        <div class="card-body">AI adalah mesin jet yang mempercepatmu 10×. Tapi kamu tetap harus tahu cara menerbangkan pesawat secara manual. Tanpa fundamental, kamu tak bisa mendeteksi kode AI yang berbahaya atau kadaluarsa.</div>
+        <span class="card-tag" style="color:#00ffa3; border-color:#00ffa3;">Critical Mindset</span>
+      </div>
+      <div class="mindset-card" style="--card-accent: #7b5ea7;">
+        <div class="card-num">02</div>
+        <div class="card-title">🧠 Jangan Skip Fundamental</div>
+        <div class="card-body">Meski AI bisa menulis kode, kamu butuh fundamental untuk mengevaluasi hasilnya. Data structure, algoritma, arsitektur sistem — ini bukan opsional, ini fondasi pilot yang baik.</div>
+        <span class="card-tag" style="color:#7b5ea7; border-color:#7b5ea7;">Non-Negotiable</span>
+      </div>
+      <div class="mindset-card" style="--card-accent: #ff6b35;">
+        <div class="card-num">03</div>
+        <div class="card-title">⚡ Build Real Projects</div>
+        <div class="card-body">Lupakan tutorial hell. Bangun proyek nyata yang memecahkan masalah nyata. Proyek adalah bukti kemampuanmu, bukan sertifikat. Setiap proyek mengajarkan lebih dari 100 jam kursus.</div>
+        <span class="card-tag" style="color:#ff6b35; border-color:#ff6b35;">Action Required</span>
+      </div>
+      <div class="mindset-card" style="--card-accent: #00b4d8;">
+        <div class="card-num">04</div>
+        <div class="card-title">🔄 AI Sebagai Mentor 24 Jam</div>
+        <div class="card-body">Gunakan AI bukan untuk memberikan kode, tapi untuk menjelaskan konsep. Minta analogi, bukan solusi langsung. Paksa dirimu untuk tetap menjadi eksekutor, bukan konsumen pasif.</div>
+        <span class="card-tag" style="color:#00b4d8; border-color:#00b4d8;">Smart Learning</span>
+      </div>
+      <div class="mindset-card" style="--card-accent: #00ffa3;">
+        <div class="card-num">05</div>
+        <div class="card-title">🎯 Problem Solver, Bukan Syntax Writer</div>
+        <div class="card-body">Di 2026, nilai seorang developer bukan dari kemampuan menulis sintaks — tapi kemampuan mendefinisikan masalah bisnis yang tepat dan mencari solusi yang memberikan nilai nyata.</div>
+        <span class="card-tag" style="color:#00ffa3; border-color:#00ffa3;">2026 Mindset</span>
+      </div>
+      <div class="mindset-card" style="--card-accent: #7b5ea7;">
+        <div class="card-num">06</div>
+        <div class="card-title">📊 Accountability Penuh</div>
+        <div class="card-body">AI menghasilkan kode, tapi tanggung jawabnya ada padamu. Bug, kebocoran data, celah keamanan — semua itu tanggung jawab developer, bukan AI. Periksa setiap baris yang digenerate.</div>
+        <span class="card-tag" style="color:#7b5ea7; border-color:#7b5ea7;">Professional Standard</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ROADMAP -->
+  <section class="section fade-in" id="roadmap">
+    <div class="section-label">02 — Tahapan Belajar</div>
+    <h2 class="section-title">Roadmap Belajar<br>Step by Step</h2>
+    <p class="section-desc">Dari nol hingga V-Shaped Developer. Ikuti jalur ini dengan konsisten, gunakan AI sebagai akselerator di setiap fase.</p>
+
+    <div class="roadmap-wrap">
+      <div class="roadmap-line"></div>
+
+      <div class="roadmap-phase" data-phase style="--phase-color: #00ffa3;">
+        <div class="phase-dot" style="--phase-color: #00ffa3;"></div>
+        <div class="phase-header">
+          <span class="phase-tag" style="color:#00ffa3; border-color:#00ffa3;">Fase 0</span>
+          <span class="phase-title">Fondasi & Computational Thinking</span>
+          <span class="phase-duration">1–2 bulan</span>
+        </div>
+        <div class="phase-body" style="border-color:#00ffa3;">
+          <ul class="phase-items">
+            <li>Pelajari cara komputer bekerja: bit, byte, memory, CPU cycle</li>
+            <li>Logical thinking: if-else, loop, rekursi — tanpa bahasa pemrograman dulu</li>
+            <li>Algoritma dasar: sorting, searching, problem decomposition</li>
+            <li>Gunakan AI untuk minta analogi nyata dari setiap konsep yang sulit dipahami</li>
+            <li>Latihan: minta AI tantangan logika tanpa jawaban, lalu selesaikan sendiri</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-phase" data-phase style="--phase-color: #00b4d8;">
+        <div class="phase-dot" style="--phase-color: #00b4d8;"></div>
+        <div class="phase-header">
+          <span class="phase-tag" style="color:#00b4d8; border-color:#00b4d8;">Fase 1</span>
+          <span class="phase-title">Programming Fundamentals (JavaScript/Python)</span>
+          <span class="phase-duration">2–3 bulan</span>
+        </div>
+        <div class="phase-body" style="border-color:#00b4d8;">
+          <ul class="phase-items">
+            <li>Variable, tipe data, fungsi, scope, closure — pahami WHY-nya</li>
+            <li>OOP: class, inheritance, encapsulation, polymorphism</li>
+            <li>Async programming: callback, promise, async/await</li>
+            <li>Error handling: baca error log sendiri, jangan copy-paste ke AI langsung</li>
+            <li>Data structures: array, object, linked list, stack, queue, tree</li>
+            <li>Build mini project: kalkulator, todo app, quiz — tanpa framework dulu</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-phase" data-phase style="--phase-color: #7b5ea7;">
+        <div class="phase-dot" style="--phase-color: #7b5ea7;"></div>
+        <div class="phase-header">
+          <span class="phase-tag" style="color:#7b5ea7; border-color:#7b5ea7;">Fase 2</span>
+          <span class="phase-title">Frontend Development (React Ecosystem)</span>
+          <span class="phase-duration">2–3 bulan</span>
+        </div>
+        <div class="phase-body" style="border-color:#7b5ea7;">
+          <ul class="phase-items">
+            <li>HTML semantik, CSS modern: Flexbox, Grid, CSS Variables, animasi</li>
+            <li>React: components, hooks (useState, useEffect, useContext), props</li>
+            <li>State management: Zustand atau Redux Toolkit</li>
+            <li>Next.js: App Router, SSR, SSG, API routes, server components</li>
+            <li>Tailwind CSS + Shadcn/UI untuk UI development yang cepat</li>
+            <li>Build project: landing page, dashboard, e-commerce dengan AI assistance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-phase" data-phase style="--phase-color: #ff6b35;">
+        <div class="phase-dot" style="--phase-color: #ff6b35;"></div>
+        <div class="phase-header">
+          <span class="phase-tag" style="color:#ff6b35; border-color:#ff6b35;">Fase 3</span>
+          <span class="phase-title">Backend Development (Laravel / Node.js)</span>
+          <span class="phase-duration">2–3 bulan</span>
+        </div>
+        <div class="phase-body" style="border-color:#ff6b35;">
+          <ul class="phase-items">
+            <li>HTTP, REST API, GraphQL — pahami protokol komunikasi</li>
+            <li>Laravel: Eloquent ORM, Artisan, Middleware, Authentication</li>
+            <li>Laravel Livewire 4 untuk interaktivitas tanpa JS manual</li>
+            <li>Laravel Cloud untuk deployment yang cepat dan mudah</li>
+            <li>Database: MySQL/PostgreSQL, indexing, query optimization</li>
+            <li>Security: SQL injection, XSS, CSRF, authentication flows</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-phase" data-phase style="--phase-color: #ffd60a;">
+        <div class="phase-dot" style="--phase-color: #ffd60a;"></div>
+        <div class="phase-header">
+          <span class="phase-tag" style="color:#ffd60a; border-color:#ffd60a;">Fase 4</span>
+          <span class="phase-title">AI Engineering & Prompt Mastery</span>
+          <span class="phase-duration">2–3 bulan</span>
+        </div>
+        <div class="phase-body" style="border-color:#ffd60a;">
+          <ul class="phase-items">
+            <li>Python fundamentals untuk AI Engineering</li>
+            <li>LLM API integration: OpenAI, Anthropic Claude, Gemini</li>
+            <li>Prompt engineering: Chain-of-Thought, Few-Shot, Context Injection</li>
+            <li>RAG (Retrieval-Augmented Generation) — bangun AI yang tahu konteks spesifik</li>
+            <li>LangChain / LlamaIndex untuk AI application development</li>
+            <li>Laravel Boost: auto-generate testing & query optimization dengan AI</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-phase" data-phase style="--phase-color: #00ffa3;">
+        <div class="phase-dot" style="--phase-color: #00ffa3;"></div>
+        <div class="phase-header">
+          <span class="phase-tag" style="color:#00ffa3; border-color:#00ffa3;">Fase 5</span>
+          <span class="phase-title">V-Shaped Developer & Real World</span>
+          <span class="phase-duration">Ongoing</span>
+        </div>
+        <div class="phase-body" style="border-color:#00ffa3;">
+          <ul class="phase-items">
+            <li>Pilih kombinasi keahlian V-Shaped: Frontend + UI/UX atau Backend + AI Eng</li>
+            <li>Deploy proyek nyata ke production: vercel, railway, laravel cloud</li>
+            <li>Contribute ke open source, bangun personal brand di GitHub</li>
+            <li>Freelance / bangun SaaS micro-product menggunakan AI stack</li>
+            <li>Selalu update: AI tools berubah setiap 3 bulan, jadilah early adopter yang kritis</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TECH STACK -->
+  <section class="section fade-in" id="stack">
+    <div class="section-label">03 — Teknologi Pilihan</div>
+    <h2 class="section-title">Tech Stack Relevan<br>di 2026</h2>
+    <p class="section-desc">Fokus pada ekosistem yang kuat dan memiliki dukungan AI native. Kuasai secara mendalam, bukan sekadar tau permukaannya.</p>
+
+    <div class="stack-grid">
+      <div class="stack-card" style="--stack-color: #61dafb;">
+        <div class="stack-logo">⚛️</div>
+        <div class="stack-name">React</div>
+        <div class="stack-role">Frontend Ecosystem</div>
+        <ul class="stack-features">
+          <li><span>▸</span> Next.js App Router & Server Components</li>
+          <li><span>▸</span> React Server Actions</li>
+          <li><span>▸</span> Tailwind CSS + Shadcn/UI</li>
+          <li><span>▸</span> Vercel AI SDK integration</li>
+          <li><span>▸</span> TypeScript-first development</li>
+        </ul>
+      </div>
+      <div class="stack-card" style="--stack-color: #ff2d20;">
+        <div class="stack-logo">🔴</div>
+        <div class="stack-name">Laravel</div>
+        <div class="stack-role">Backend Powerhouse</div>
+        <ul class="stack-features">
+          <li><span>▸</span> Livewire 4 — interaktif tanpa JS</li>
+          <li><span>▸</span> Laravel Cloud — easy deployment</li>
+          <li><span>▸</span> Laravel Boost — AI native integration</li>
+          <li><span>▸</span> Auto-generate testing dengan AI</li>
+          <li><span>▸</span> Query optimization otomatis</li>
+        </ul>
+      </div>
+      <div class="stack-card" style="--stack-color: #ffd43b;">
+        <div class="stack-logo">🐍</div>
+        <div class="stack-name">Python</div>
+        <div class="stack-role">AI Engineering</div>
+        <ul class="stack-features">
+          <li><span>▸</span> LangChain & LlamaIndex</li>
+          <li><span>▸</span> FastAPI untuk AI microservices</li>
+          <li><span>▸</span> RAG implementation</li>
+          <li><span>▸</span> Vector databases (Pinecone, Weaviate)</li>
+          <li><span>▸</span> Fine-tuning & model evaluation</li>
+        </ul>
+      </div>
+      <div class="stack-card" style="--stack-color: #00ffa3;">
+        <div class="stack-logo">🤖</div>
+        <div class="stack-name">AI Tools</div>
+        <div class="stack-role">Developer Multiplier</div>
+        <ul class="stack-features">
+          <li><span>▸</span> Claude / GPT-4 untuk coding assist</li>
+          <li><span>▸</span> Cursor IDE — AI-native code editor</li>
+          <li><span>▸</span> GitHub Copilot untuk autocomplete</li>
+          <li><span>▸</span> v0.dev untuk UI generation</li>
+          <li><span>▸</span> Windsurf untuk autonomous coding</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROMPTING TECHNIQUES -->
+  <section class="section fade-in" id="prompting">
+    <div class="section-label">04 — The Art of Prompting</div>
+    <h2 class="section-title">Teknik Prompting<br>yang Wajib Dikuasai</h2>
+    <p class="section-desc">Prompt engineering adalah keterampilan teknis, bukan sekadar nulis pertanyaan. Developer yang menguasai ini akan jauh melampaui yang tidak.</p>
+
+    <div class="technique-list">
+
+      <div class="technique-item">
+        <div class="technique-header" onclick="toggleTechnique(this)">
+          <span class="technique-num">01</span>
+          <span class="technique-label">Chain of Thought — Berpikir Langkah demi Langkah</span>
+          <span class="technique-badge" style="background:rgba(0,255,163,0.1); color:#00ffa3;">Paling Penting</span>
+          <span class="technique-chevron">▼</span>
+        </div>
+        <div class="technique-body">
+          <div class="technique-content">
+            Alih-alih langsung meminta kode, instruksikan AI untuk menjabarkan logika berpikirnya terlebih dahulu. Ini menghasilkan kode yang lebih akurat dan minim bug logika.
+            <div class="code-block">// ❌ Cara buruk:
+"Buatkan fungsi untuk menghitung total belanja dengan diskon"
+
+// ✅ Chain of Thought:
+"Selesaikan masalah ini, tapi jabarkan dulu:
+1. Apa input yang dibutuhkan?
+2. Edge cases apa yang perlu dihandle?
+3. Logika kalkulasinya bagaimana?
+4. Bagaimana struktur return value-nya?
+Baru setelah itu tulis kodenya."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="technique-item">
+        <div class="technique-header" onclick="toggleTechnique(this)">
+          <span class="technique-num">02</span>
+          <span class="technique-label">Few-Shot Prompting — Berikan Contoh sebagai Acuan</span>
+          <span class="technique-badge" style="background:rgba(123,94,167,0.1); color:#7b5ea7;">Konsistensi Kode</span>
+          <span class="technique-chevron">▼</span>
+        </div>
+        <div class="technique-body">
+          <div class="technique-content">
+            Sertakan contoh kode yang sudah ada di proyek agar AI mengikuti standar penulisan yang konsisten. Ini menghindari inkonsistensi gaya kode di project besar.
+            <div class="code-block">// Few-Shot untuk konsistensi kode:
+"Ini adalah cara saya menulis service di project ini:
+
+[paste contoh UserService.js]
+[paste contoh ProductService.js]
+
+Sekarang buatkan OrderService.js dengan pola dan gaya
+penulisan yang SAMA PERSIS."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="technique-item">
+        <div class="technique-header" onclick="toggleTechnique(this)">
+          <span class="technique-num">03</span>
+          <span class="technique-label">Minta Analogi, Bukan Kode Langsung</span>
+          <span class="technique-badge" style="background:rgba(0,180,216,0.1); color:#00b4d8;">Untuk Belajar</span>
+          <span class="technique-chevron">▼</span>
+        </div>
+        <div class="technique-body">
+          <div class="technique-content">
+            Saat belajar konsep baru, jangan minta kode langsung. Minta analogi dari kehidupan nyata dulu. Ini membangun pemahaman yang lebih dalam dan tahan lama di memori.
+            <div class="code-block">// ❌ Jangan lakukan ini saat belajar:
+"Jelaskan closure di JavaScript dengan kode"
+
+// ✅ Lakukan ini:
+"Jelaskan konsep closure di JavaScript dengan analogi
+dari kehidupan nyata yang mudah dipahami orang awam.
+Jangan tulis kode dulu sampai saya bilang paham."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="technique-item">
+        <div class="technique-header" onclick="toggleTechnique(this)">
+          <span class="technique-num">04</span>
+          <span class="technique-label">Error Debugging — Minta Diagnosis, Bukan Solusi</span>
+          <span class="technique-badge" style="background:rgba(255,107,53,0.1); color:#ff6b35;">Anti Copy-Paste</span>
+          <span class="technique-chevron">▼</span>
+        </div>
+        <div class="technique-body">
+          <div class="technique-content">
+            Jangan copy-paste error langsung ke AI dan minta solusi. Ini membunuh kemampuan diagnostikmu. Gunakan AI sebagai mentor yang mengarahkan, bukan mesin solusi.
+            <div class="code-block">// ❌ Jangan lakukan ini:
+[paste error] "Tolong perbaiki"
+
+// ✅ Lakukan ini untuk tetap belajar:
+"Saya mendapat error ini: [paste error]
+Tolong jelaskan:
+1. Konsep apa yang kemungkinan saya salah pahami?
+2. Di bagian mana dari kode saya kemungkinan masalahnya?
+Jangan berikan solusi kodenya — biarkan saya yang perbaiki."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="technique-item">
+        <div class="technique-header" onclick="toggleTechnique(this)">
+          <span class="technique-num">05</span>
+          <span class="technique-label">Context Injection — Berikan Konteks Lengkap</span>
+          <span class="technique-badge" style="background:rgba(255,214,10,0.1); color:#ffd60a;">Token Efficiency</span>
+          <span class="technique-chevron">▼</span>
+        </div>
+        <div class="technique-body">
+          <div class="technique-content">
+            Developer yang baik tahu cara inject konteks yang tepat agar AI tidak menghasilkan kode generik. Sertakan: tech stack, constraints, business rules, dan existing patterns.
+            <div class="code-block">// Context Injection yang efektif:
+"Konteks proyek:
+- Stack: Next.js 14, TypeScript, Prisma, PostgreSQL
+- Auth: NextAuth.js dengan JWT
+- Pattern: Repository pattern
+- Constraint: Semua query harus aman dari SQL injection
+- Business rule: User hanya bisa akses data miliknya sendiri
+
+Dengan konteks ini, buatkan API endpoint untuk [fitur]"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="technique-item">
+        <div class="technique-header" onclick="toggleTechnique(this)">
+          <span class="technique-num">06</span>
+          <span class="technique-label">Logic Challenge — Uji Pemahaman Sendiri</span>
+          <span class="technique-badge" style="background:rgba(0,255,163,0.1); color:#00ffa3;">Self-Testing</span>
+          <span class="technique-chevron">▼</span>
+        </div>
+        <div class="technique-body">
+          <div class="technique-content">
+            Setelah belajar satu topik, minta AI membuat tantangan logika yang menguji pemahamanmu. Ini memaksa recall information — cara belajar paling efektif secara neurosains.
+            <div class="code-block">// Setelah belajar Array methods:
+"Saya baru belajar tentang map(), filter(), dan reduce().
+Berikan saya 3 tantangan logika yang menguji pemahaman
+tentang ketiga method ini.
+
+PENTING: Jangan berikan jawaban atau hint apapun.
+Biarkan saya yang mencari solusinya dulu.
+Setelah saya submit jawaban, baru evaluasi."</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- V-SHAPED -->
+  <section class="section fade-in">
+    <div class="section-label">05 — Model Karir</div>
+    <h2 class="section-title">Evolusi ke<br>V-Shaped Developer</h2>
+    <p class="section-desc">T-Shaped mulai kurang relevan di 2026. Jadilah V-Shaped: dua keahlian mendalam yang saling melengkapi untuk menjadi full-stack problem solver.</p>
+
+    <div class="vshaped-wrap">
+      <div class="vshaped-diagram">
+        <div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; color:var(--text-dim); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.1em;">V-Shaped Model</div>
+        <div class="v-shape">
+          <div class="v-row">
+            <div class="v-block" style="width:100%; background:rgba(0,255,163,0.08); border:1px solid rgba(0,255,163,0.2); color:#00ffa3; font-size:0.7rem;">Broad Knowledge Base (T-Shape lama)</div>
+          </div>
+          <div class="v-row" style="gap:4px;">
+            <div class="v-block" style="width:45%; background:rgba(0,255,163,0.12); border:1px solid rgba(0,255,163,0.3); color:#00ffa3; font-size:0.65rem;">Skill Utama 1</div>
+            <div style="width:10%; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.8rem;">+</div>
+            <div class="v-block" style="width:45%; background:rgba(123,94,167,0.12); border:1px solid rgba(123,94,167,0.3); color:#7b5ea7; font-size:0.65rem;">Skill Utama 2</div>
+          </div>
+          <div class="v-row" style="gap:4px;">
+            <div class="v-block" style="width:40%; background:rgba(0,255,163,0.18); border:1px solid rgba(0,255,163,0.4); color:#00ffa3; font-size:0.6rem;">Deep Expertise</div>
+            <div style="width:20%; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:1rem;">∨</div>
+            <div class="v-block" style="width:40%; background:rgba(123,94,167,0.18); border:1px solid rgba(123,94,167,0.4); color:#7b5ea7; font-size:0.6rem;">Deep Expertise</div>
+          </div>
+          <div style="margin-top:1rem; font-family:'Instrument Serif',serif; font-style:italic; color:var(--accent); font-size:0.9rem;">Full-Stack Problem Solver</div>
+        </div>
+      </div>
+
+      <div class="vshaped-combos">
+        <div style="font-family:'Syne',sans-serif; font-size:0.75rem; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">Kombinasi yang Powerful:</div>
+        <div class="combo-card">
+          <div class="combo-icon">🎨</div>
+          <div class="combo-info">
+            <div class="combo-title">Frontend + UI/UX Design</div>
+            <div class="combo-desc">Bangun interface yang indah DAN nyaman digunakan</div>
+          </div>
+          <div class="combo-power">10×</div>
+        </div>
+        <div class="combo-card">
+          <div class="combo-icon">🤖</div>
+          <div class="combo-info">
+            <div class="combo-title">Backend + AI Engineering</div>
+            <div class="combo-desc">Bangun sistem cerdas yang scalable</div>
+          </div>
+          <div class="combo-power">15×</div>
+        </div>
+        <div class="combo-card">
+          <div class="combo-icon">📱</div>
+          <div class="combo-info">
+            <div class="combo-title">Fullstack + Product Thinking</div>
+            <div class="combo-desc">Kode dan pahami bisnis yang dibangun</div>
+          </div>
+          <div class="combo-power">12×</div>
+        </div>
+        <div class="combo-card">
+          <div class="combo-icon">🔒</div>
+          <div class="combo-info">
+            <div class="combo-title">Backend + Security Engineering</div>
+            <div class="combo-desc">Bangun sistem yang aman dan terpercaya</div>
+          </div>
+          <div class="combo-power">10×</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HUMAN SKILLS -->
+  <section class="section fade-in" id="human">
+    <div class="section-label">06 — Yang AI Tidak Punya</div>
+    <h2 class="section-title">3 Keahlian Manusia<br>yang Tak Tergantikan</h2>
+    <p class="section-desc">Ini yang membuat developer tetap relevan di era AI. Kuasai ketiga ini dan kamu tidak akan tergantikan oleh AI manapun.</p>
+
+    <div class="human-grid">
+      <div class="human-card" style="--h-color: #00ffa3;">
+        <span class="human-icon">⚖️</span>
+        <div class="human-title">Accountability</div>
+        <div class="human-body">AI menghasilkan kode, tapi tanggung jawab moral dan legal atas bug, kebocoran data, dan celah keamanan tetap ada di pundak developer. AI tidak bisa dituntut. Kamu bisa.</div>
+      </div>
+      <div class="human-card" style="--h-color: #7b5ea7;">
+        <span class="human-icon">👁️</span>
+        <div class="human-title">User Context</div>
+        <div class="human-body">AI tidak bisa merasakan apakah UI terasa intuitif, apakah alur aplikasi masuk akal bagi manusia biasa, atau apakah fitur ini benar-benar dibutuhkan pengguna. Empati itu hanya milikmu.</div>
+      </div>
+      <div class="human-card" style="--h-color: #ff6b35;">
+        <span class="human-icon">🎯</span>
+        <div class="human-title">Problem Solving Logic</div>
+        <div class="human-body">AI sangat pintar menjawab pertanyaan teknis — tapi kamulah yang menentukan pertanyaan apa yang harus diajukan. Mendefinisikan masalah bisnis yang benar jauh lebih berharga dari solusinya.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DO vs DON'T -->
+  <section class="section fade-in">
+    <div class="section-label">07 — Kebiasaan Developer</div>
+    <h2 class="section-title">Kebiasaan yang Membunuh<br>vs Mendorongmu Maju</h2>
+    <p class="section-desc">Kebiasaan kecil yang dilakukan setiap hari yang menentukan apakah kamu akan berkembang atau jalan di tempat.</p>
+
+    <div class="anti-wrap">
+      <div class="anti-panel">
+        <div class="anti-header anti-bad">❌ Kebiasaan yang Menghambat</div>
+        <div class="anti-body">
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Copy-paste error langsung ke AI dan tunggu solusi
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Minta AI tulis seluruh fitur tanpa kamu pahami
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Tidak review kode yang digenerate AI
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Loncat ke framework sebelum paham fundamentalnya
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Tutorial hell — nonton terus tanpa build project nyata
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Tidak paham security implications dari kode yang dibuat
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#ff5050;">✗</span>
+            Bergantung pada satu AI tool saja
+          </div>
+        </div>
+      </div>
+      <div class="anti-panel">
+        <div class="anti-header anti-good">✅ Kebiasaan yang Mendorongmu Maju</div>
+        <div class="anti-body">
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Baca error, diagnosa sendiri dulu, baru tanya AI untuk hint
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Minta AI jelaskan WHY sebelum HOW dari setiap kode
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Review dan refactor setiap kode yang digenerate
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Bangun proyek nyata di setiap fase belajar
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Minta tantangan logika dari AI setelah belajar topik baru
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Selalu pikirkan security, performance, dan maintainability
+          </div>
+          <div class="anti-item">
+            <span class="mark" style="color:#00ffa3;">✓</span>
+            Eksplorasi berbagai AI tool, temukan workflow terbaikmu
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <footer>
+    <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; color:var(--accent); margin-bottom:1rem;">DEV × AI 2026</div>
+    <p style="max-width:480px; margin:0 auto 1rem; line-height:1.8;">
+      Kamu bukan hanya programmer. Kamu adalah <span class="footer-accent">pilot</span> yang menerbangkan mesin paling canggih dalam sejarah manusia.
+    </p>
+    <p style="color:var(--text-muted); font-size:0.7rem;">Dibuat untuk developer Indonesia yang ingin berkembang pesat di era AI</p>
+  </footer>
+
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 16 + 'px';
+    ring.style.top = ry - 16 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Roadmap phase observer
+  const phaseObserver = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('[data-phase]').forEach(el => phaseObserver.observe(el));
+
+  // Technique accordion
+  function toggleTechnique(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.technique-chevron');
+    const isOpen = body.classList.contains('open');
+
+    document.querySelectorAll('.technique-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.technique-chevron').forEach(c => c.style.transform = '');
+
+    if (!isOpen) {
+      body.classList.add('open');
+      chevron.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // Open first technique by default
+  document.querySelector('.technique-header').click();
+</script>
+</body>
+</html>
